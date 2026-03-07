@@ -5,7 +5,7 @@ let startX;
 let scrollLeft;
 
 slider.addEventListener('mousedown', (e) => {
-  if (e.which !== 1) return; 
+  if (e.which !== 1) return; // left mouse only
 
   isDown = true;
   slider.classList.add('active');
@@ -27,10 +27,10 @@ slider.addEventListener('mouseup', () => {
 slider.addEventListener('mousemove', (e) => {
   if (!isDown) return;
 
-  e.preventDefault(); 
+  e.preventDefault(); // IMPORTANT for Cypress
 
   const x = e.pageX - slider.offsetLeft;
-  const walk = (x - startX) * 2; 
+  const walk = (x - startX) * 2; // scroll speed multiplier
 
   slider.scrollLeft = scrollLeft - walk;
 });
